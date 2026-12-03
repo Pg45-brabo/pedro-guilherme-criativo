@@ -1,0 +1,65 @@
+{
+ "voice": "pt-BR-FranciscaNeural",
+ "phrases": [
+  {
+   "id": "g1",
+   "block": "gancho",
+   "say": "O ano tá acabando. E a lembrancinha da célula?",
+   "rate": 8,
+   "pitch": -1,
+   "gap": 0.22
+  },
+  {
+   "id": "p1",
+   "block": "prova",
+   "say": "Olha isso: trinta cartinhas de Ano Novo, com versículo.",
+   "rate": 8,
+   "pitch": -1,
+   "gap": 0.22,
+   "show": "Olha isso: 30 cartinhas de Ano Novo, com versículo."
+  },
+  {
+   "id": "c1",
+   "block": "oferta",
+   "say": "E vêm junto cem cartinhas de Natal.",
+   "rate": 8,
+   "pitch": -1,
+   "gap": 0.22,
+   "show": "E vêm junto 100 cartinhas de Natal."
+  },
+  {
+   "id": "m1",
+   "block": "como",
+   "say": "Imprime em casa e entrega na célula ou no culto da virada.",
+   "rate": 8,
+   "pitch": -1,
+   "gap": 0.22
+  },
+  {
+   "id": "a1",
+   "block": "preco",
+   "say": "São cento e trinta cartinhas por quatorze e noventa.",
+   "rate": 8,
+   "pitch": -1,
+   "gap": 0.22,
+   "show": "São 130 cartinhas por R$ 14,90."
+  },
+  {
+   "id": "b1",
+   "block": "ancoragem",
+   "say": "Menos de doze centavos cada.",
+   "rate": 8,
+   "pitch": -1,
+   "gap": 0.22,
+   "show": "Menos de 12 centavos cada."
+  },
+  {
+   "id": "cta",
+   "block": "cta",
+   "say": "Chama no WhatsApp e recebe o PDF.",
+   "rate": 8,
+   "pitch": -1,
+   "gap": 0.22
+  }
+ ]
+}
