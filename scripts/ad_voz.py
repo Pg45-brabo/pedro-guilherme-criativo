@@ -6,7 +6,6 @@ A voz é um rascunho: trocar por gravação humana ou outra voz refaz só este p
 """
 import asyncio, json, os, subprocess, sys, wave
 from pathlib import Path
-import edge_tts
 import numpy as np
 
 SR = 24000
@@ -26,7 +25,14 @@ def trim(x, thr_db=-42, keep=0.03):
     return x[max(idx[0] - k, 0): idx[-1] + k]
 
 
+def tts_offline(text, voice, rate, out):
+    """Voz offline (RHVoice, pacote apt rhvoice-brazilian-portuguese), para quando a rede bloqueia o Edge TTS."""
+    rv = 100 + rate  # rate em % como no Edge (+5 = 5% mais rápido)
+    subprocess.run(["RHVoice-test", "-p", voice, "-r", str(rv), "-o", str(out)], input=text.encode(), check=True, capture_output=True)
+
+
 async def tts(text, voice, rate, pitch, out):
+    import edge_tts
     for k in range(7):
         try:
             await edge_tts.Communicate(text, voice, rate=f"{rate:+d}%", pitch=f"{pitch:+d}Hz", proxy=PROXY).save(str(out))
@@ -44,9 +50,13 @@ def main(spec_path, out_dir):
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     parts, t, timeline = [], 0.0, []
     for p in spec["phrases"]:
-        f = out / f"{p['id']}.mp3"
+        offline = spec["voice"].startswith("rhvoice:")
+        f = out / f"{p['id']}.{'wav' if offline else 'mp3'}"
         if not f.exists():
-            asyncio.run(tts(p["say"], spec["voice"], p["rate"], p["pitch"], f))
+            if offline:
+                tts_offline(p["say"], spec["voice"].split(":", 1)[1], p["rate"], f)
+            else:
+                asyncio.run(tts(p["say"], spec["voice"], p["rate"], p["pitch"], f))
         x = trim(decode(f)); n = int(0.008 * SR)
         x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
         dur = len(x) / SR

@@ -52,3 +52,4 @@ Registro do que funcionou e do que deu errado nos dois primeiros criativos (Sala
 - Cartinhas reais recortadas dos PDFs do produto (`recortar_cartinhas.py`) rendem um criativo bonito sem nenhuma imagem de IA. Animação em `motion_cartinhas_fe.py`.
 - Sem acesso à voz (rede bloqueada), dá para entregar uma versão só com trilha e legenda (`... sem_voz`); a versão com voz usa os mesmos quadros.
 - Conselho do NotebookLM disse que "Sobrou pra você" fere a regra de condição pessoal da Meta: não fere (a regra trata de religião, saúde, corpo). Sempre conferir.
+- Quando a rede bloqueia o Edge TTS, `ad_voz.py` aceita voz offline: `"voice": "rhvoice:Leticia-F123"` (apt `rhvoice rhvoice-brazilian-portuguese`). Soa mais sintética que a Francisca; escreva a fala do jeito que se pronuncia ("cem", "uátsap") e deixe o texto da tela em `show`. Rate 12 deixou 7 frases em 24 s.

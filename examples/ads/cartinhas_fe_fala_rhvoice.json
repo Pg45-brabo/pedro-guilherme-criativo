@@ -1,0 +1,65 @@
+{
+ "voice": "rhvoice:Leticia-F123",
+ "phrases": [
+  {
+   "id": "g1",
+   "block": "gancho",
+   "say": "Não compre lembrancinha de Natal da igreja antes de ver isso.",
+   "rate": 12,
+   "pitch": -2,
+   "gap": 0.3
+  },
+  {
+   "id": "p1",
+   "block": "prova",
+   "say": "São cem cartinhas de fé, prontas pra imprimir.",
+   "rate": 12,
+   "pitch": -2,
+   "gap": 0.3,
+   "show": "São 100 cartinhas de fé, prontas pra imprimir."
+  },
+  {
+   "id": "c1",
+   "block": "conteudo",
+   "say": "Tem presépio, mensagem de Deus e desenho pras crianças colorirem.",
+   "rate": 12,
+   "pitch": -2,
+   "gap": 0.3
+  },
+  {
+   "id": "m1",
+   "block": "como",
+   "say": "Imprime, recorta e entrega. Na igreja ou na ceia.",
+   "rate": 12,
+   "pitch": -2,
+   "gap": 0.3
+  },
+  {
+   "id": "b1",
+   "block": "bonus",
+   "say": "E vem de bônus trinta cartinhas de Ano Novo.",
+   "rate": 12,
+   "pitch": -2,
+   "gap": 0.3,
+   "show": "E vem de bônus 30 cartinhas de Ano Novo."
+  },
+  {
+   "id": "a1",
+   "block": "ancoragem",
+   "say": "São cento e trinta cartinhas por menos de doze centavos cada.",
+   "rate": 12,
+   "pitch": -2,
+   "gap": 0.3,
+   "show": "São 130 cartinhas por menos de 12 centavos cada."
+  },
+  {
+   "id": "cta",
+   "block": "cta",
+   "say": "Chama no uátsap e receba a partir de quatorze e noventa.",
+   "rate": 12,
+   "pitch": -2,
+   "gap": 0.3,
+   "show": "Chama no WhatsApp e receba a partir de R$ 14,90."
+  }
+ ]
+}
