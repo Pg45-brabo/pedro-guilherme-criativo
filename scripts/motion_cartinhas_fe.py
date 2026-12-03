@@ -295,13 +295,14 @@ def main(cards, out_dir, only=None, sem_voz=False):
         wr.stdin.write(scene.draw(k / FPS).tobytes())
         if k % 90 == 0: print("quadro", k, "/", n, flush=True)
     wr.stdin.close(); wr.wait()
-    out = run / "criativo_cartinhas_fe.mp4"
+    am.PRONTOS.mkdir(parents=True, exist_ok=True)
+    out = am.PRONTOS / "criativo_cartinhas_fe.mp4"
     if sem_voz:
-        out = run / "criativo_cartinhas_fe_sem_voz.mp4"
+        out = am.PRONTOS / "criativo_cartinhas_fe_sem_voz.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(silent), "-i", str(run / "musica.wav"), "-filter_complex", "[1:a]volume=0.9,loudnorm=I=-15:TP=-1.5:LRA=9[a]",
                         "-map", "0:v", "-map", "[a]", "-t", f"{dur:.3f}", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
                         "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out)], check=True)
-        leve = run / "criativo_cartinhas_fe_sem_voz_leve.mp4"
+        leve = am.PRONTOS / "criativo_cartinhas_fe_sem_voz_leve.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-vf", "scale=720:1280", "-c:v", "libx264", "-preset", "medium", "-crf", "27", "-maxrate", "2000k", "-bufsize", "4000k",
                         "-c:a", "aac", "-b:a", "112k", "-movflags", "+faststart", str(leve)], check=True)
         print(out, f"{dur:.1f}s"); print(leve); return
@@ -310,7 +311,7 @@ def main(cards, out_dir, only=None, sem_voz=False):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(silent), "-i", str(run / "voz" / "voz.mp3"), "-i", str(run / "musica.wav"), "-filter_complex", fc,
                     "-map", "0:v", "-map", "[a]", "-t", f"{dur:.3f}", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out)], check=True)
-    leve = run / "criativo_cartinhas_fe_leve.mp4"
+    leve = am.PRONTOS / "criativo_cartinhas_fe_leve.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-vf", "scale=720:1280", "-c:v", "libx264", "-preset", "medium", "-crf", "27", "-maxrate", "2000k", "-bufsize", "4000k",
                     "-c:a", "aac", "-b:a", "112k", "-movflags", "+faststart", str(leve)], check=True)
     print(out, f"{dur:.1f}s"); print(leve)

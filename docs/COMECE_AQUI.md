@@ -7,7 +7,7 @@
 4. **Não precisa conectar o GitHub para baixar**: o repositório é público. Rode no Terminal, na pasta onde quer o projeto: `git clone https://github.com/rafaelmatospradoprado-hue/pedro-guilherme-criativo`. Se o git der problema, no navegador abra o repositório, clique em **Code** e **Download ZIP**, e descompacte. Funciona igual.
 5. Entre na pasta: `cd pedro-guilherme-criativo` e abra o Claude Code ali (`claude`).
 6. Para **enviar** alterações ao GitHub dele (opcional, só depois): crie sua conta, faça o **Fork** do repositório, clone o seu fork e rode `gh auth login` (instale com `brew install gh`) para entrar com o navegador, sem digitar senha no Terminal.
-7. A pasta onde o projeto fica pode ser qualquer uma (por exemplo `~/Projetos`). Os vídeos saem dentro do projeto, em `data/runs`.
+7. A pasta onde o projeto fica pode ser qualquer uma (por exemplo `~/Projetos`). Os vídeos finais saem em `~/Downloads/Criativos Prontos`; os arquivos de trabalho ficam em `data/runs`.
 
 ## 1. Instalar
 - Python 3.10 ou mais novo e `ffmpeg` (com `ffprobe`) no PATH. Teste: `ffmpeg -version`.
@@ -27,7 +27,7 @@ python scripts/ad_voz.py examples/ads/cartinhas_fala.json data/runs/ad_cartinhas
 python scripts/bg_natal.py data/input/ads/cartinhas data/runs/ad_cartinhas/bg.mp4 24
 python scripts/motion_cartinhas.py data/input/ads/cartinhas data/runs/ad_cartinhas
 ```
-Saída em `data/runs/ad_cartinhas`: `criativo_cartinhas.mp4` (cheio) e `criativo_cartinhas_leve.mp4` (720p, o que se envia).
+Vídeos finais em `~/Downloads/Criativos Prontos`: `criativo_cartinhas.mp4` (cheio) e `criativo_cartinhas_leve.mp4` (720p, o que se envia).
 Para ver só alguns quadros antes de renderizar: `... data/runs/ad_cartinhas quadros 2 6.5 12 20`.
 
 ## 4. Seu próprio criativo

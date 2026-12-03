@@ -19,6 +19,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
+PRONTOS = Path.home() / "Downloads" / "Criativos Prontos"  # destino dos vídeos finais; o resto fica em data/runs
 
 
 def execute(args, cwd=None):
@@ -363,7 +364,8 @@ def main(recipe_path, run_dir):
            f"[1:a]atrim=start=8,asetpts=PTS-STARTPTS,loudnorm=I=-38:TP=-8:LRA=7,afade=t=in:d=1.5,afade=t=out:st={total - 2.0:.2f}:d=2,apad=whole_dur={total:.2f}[m];"
            f"[2:a]volume=0.55,apad=whole_dur={total:.2f}[s];"
            f"[v][m][s]amix=inputs=3:duration=first:normalize=0,atrim=duration={total:.2f},alimiter=limit=0.95[a]")
-    out = run / r.get("saida", "criativo.mp4")
+    PRONTOS.mkdir(parents=True, exist_ok=True)
+    out = PRONTOS / r.get("saida", f"criativo_{run.name.removeprefix('ad_')}.mp4")
     execute(["-i", str(voz), "-i", str(musica), "-i", str(sfx), "-filter_complex", afc, "-map", "[a]", "-c:a", "aac", "-b:a", "192k", "audio.m4a"], cwd=run)
     execute(["-i", "video.mp4", "-i", "audio.m4a", "-c:v", "copy", "-c:a", "copy", "-shortest", "-movflags", "+faststart", str(out)], cwd=run)
     leve = out.with_name(out.stem + "_leve.mp4")

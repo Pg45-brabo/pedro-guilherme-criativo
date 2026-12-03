@@ -522,13 +522,14 @@ def main(clips, out_dir, only=None):
         wr.stdin.write(img.tobytes())
         if k % 90 == 0: print("quadro", k, "/", n, flush=True)
     wr.stdin.close(); wr.wait(); rd.stdout.close()
-    out = run / "criativo_cartinhas.mp4"
+    am.PRONTOS.mkdir(parents=True, exist_ok=True)
+    out = am.PRONTOS / "criativo_cartinhas.mp4"
     fc = (f"[1:a]adelay={int(T0 * 1000)}|{int(T0 * 1000)},apad=whole_dur={dur:.2f}[v];[2:a]volume=0.55[m];[v][m]amix=inputs=2:normalize=0:duration=first,"
           f"loudnorm=I=-15:TP=-1.5:LRA=9[a];[0:v]subtitles={run / 'legenda.ass'}:fontsdir={ROOT / 'fonts'}[vv]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(silent), "-i", str(run / "voz" / "voz.mp3"), "-i", str(run / "musica.wav"), "-filter_complex", fc,
                     "-map", "[vv]", "-map", "[a]", "-t", f"{dur:.3f}", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-r", str(FPS),
                     "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out)], check=True)
-    leve = run / "criativo_cartinhas_leve.mp4"
+    leve = am.PRONTOS / "criativo_cartinhas_leve.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-vf", "scale=720:1280", "-c:v", "libx264", "-preset", "medium", "-crf", "27", "-maxrate", "2000k", "-bufsize", "4000k",
                     "-c:a", "aac", "-b:a", "112k", "-movflags", "+faststart", str(leve)], check=True)
     print(out, f"{dur:.1f}s"); print(leve)
