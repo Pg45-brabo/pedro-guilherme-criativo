@@ -47,3 +47,8 @@ Registro do que funcionou e do que deu errado nos dois primeiros criativos (Sala
 - A voz é sintética; locução humana faz diferença em conversão. A edição lê `voz.mp3` e `fala.json`, então dá para trocar depois.
 - `bg_natal.py` recria o fundo de forma aproximada (o vídeo do exemplo usou uma versão feita à mão); há uma emenda leve perto da vela. Se incomodar, use só flocos e poeira.
 - Os exemplos `saladas_v2` dependem de clipes que não estão no repositório (foram do dono do produto); use-os só como modelo de receita.
+
+## Cartinhas de Fé (Natal, produto do Pedro)
+- Cartinhas reais recortadas dos PDFs do produto (`recortar_cartinhas.py`) rendem um criativo bonito sem nenhuma imagem de IA. Animação em `motion_cartinhas_fe.py`.
+- Sem acesso à voz (rede bloqueada), dá para entregar uma versão só com trilha e legenda (`... sem_voz`); a versão com voz usa os mesmos quadros.
+- Conselho do NotebookLM disse que "Sobrou pra você" fere a regra de condição pessoal da Meta: não fere (a regra trata de religião, saúde, corpo). Sempre conferir.

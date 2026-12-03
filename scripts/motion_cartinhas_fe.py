@@ -277,7 +277,7 @@ def captions_ass(scene, path):
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def main(cards, out_dir, only=None):
+def main(cards, out_dir, only=None, sem_voz=False):
     run = Path(out_dir); run.mkdir(parents=True, exist_ok=True)
     scene = Scene(cards, run)
     if not scene.real: print("AVISO: sem voz/fala.json, tempos estimados (só para aprovar quadros)")
@@ -285,7 +285,7 @@ def main(cards, out_dir, only=None):
         for t in only:
             scene.draw(t).save(run / f"quadro_{t:05.2f}.png"); print("quadro", t)
         return
-    if not scene.real: sys.exit("Gere a voz antes: python scripts/ad_voz.py examples/ads/cartinhas_fe_fala.json " + str(run / "voz"))
+    if not scene.real and not sem_voz: sys.exit("Gere a voz antes (ou use 'sem_voz' para uma versão só com trilha e legenda): python scripts/ad_voz.py examples/ads/cartinhas_fe_fala.json " + str(run / "voz"))
     dur = scene.total; captions_ass(scene, run / "legenda_tempos.txt"); mc.music(run / "musica.wav", dur)
     silent = run / "mudo.mp4"
     wr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
@@ -296,6 +296,15 @@ def main(cards, out_dir, only=None):
         if k % 90 == 0: print("quadro", k, "/", n, flush=True)
     wr.stdin.close(); wr.wait()
     out = run / "criativo_cartinhas_fe.mp4"
+    if sem_voz:
+        out = run / "criativo_cartinhas_fe_sem_voz.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(silent), "-i", str(run / "musica.wav"), "-filter_complex", "[1:a]volume=0.9,loudnorm=I=-15:TP=-1.5:LRA=9[a]",
+                        "-map", "0:v", "-map", "[a]", "-t", f"{dur:.3f}", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out)], check=True)
+        leve = run / "criativo_cartinhas_fe_sem_voz_leve.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-vf", "scale=720:1280", "-c:v", "libx264", "-preset", "medium", "-crf", "27", "-maxrate", "2000k", "-bufsize", "4000k",
+                        "-c:a", "aac", "-b:a", "112k", "-movflags", "+faststart", str(leve)], check=True)
+        print(out, f"{dur:.1f}s"); print(leve); return
     fc = (f"[1:a]adelay={int(T0 * 1000)}|{int(T0 * 1000)},apad=whole_dur={dur:.2f}[v];[2:a]volume=0.55[m];[v][m]amix=inputs=2:normalize=0:duration=first,"
           "loudnorm=I=-15:TP=-1.5:LRA=9[a]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(silent), "-i", str(run / "voz" / "voz.mp3"), "-i", str(run / "musica.wav"), "-filter_complex", fc,
@@ -309,4 +318,4 @@ def main(cards, out_dir, only=None):
 
 if __name__ == "__main__":
     only = [float(x) for x in sys.argv[4:]] if len(sys.argv) > 3 and sys.argv[3] == "quadros" else None
-    main(sys.argv[1], sys.argv[2], only)
+    main(sys.argv[1], sys.argv[2], only, sem_voz=len(sys.argv) > 3 and sys.argv[3] == "sem_voz")
