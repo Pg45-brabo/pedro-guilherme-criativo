@@ -6,7 +6,7 @@ Dois jeitos de montar:
 - **Montador por receita** (`ad_montar.py`): clipes de vídeo + voz + legenda + balões de texto + cartão final. Exemplo: Saladas no Pote.
 - **Motion graphics** (`motion_cartinhas.py`): cartas, leque, folha impressa e botão animados em Python. Exemplo: Cartinhas de Natal.
 
-Comece por `docs/COMECE_AQUI.md`. Os aprendizados de cada teste estão em `docs/APRENDIZADOS.md`.
+Comece por `docs/COMECE_AQUI.md`. O método completo (pesquisa de público, conselho, montagem, conferência) está em `docs/FABRICA_DE_CRIATIVOS.md`; como usar o conselho de copy no NotebookLM, em `docs/CONSELHO_NOTEBOOKLM.md`; os aprendizados dos testes, em `docs/APRENDIZADOS.md`. Natal e Saladas são só exemplos: a fábrica serve para qualquer tema.
 
 ## Mapa
 - `scripts/ad_voz.py`: locução (Edge TTS, grátis, sem conta) com tempo real de cada frase.
