@@ -1,5 +1,14 @@
 # Comece aqui (5 passos, tudo grátis)
 
+## Mac (leia primeiro se você usa Mac)
+1. Abra o app **Terminal**. Instale as ferramentas básicas: `xcode-select --install` (dá o `git`).
+2. Instale o Homebrew em brew.sh (um comando que o site mostra). Depois: `brew install python ffmpeg`. O ffmpeg do Homebrew já vem com o necessário para a legenda.
+3. No Mac o comando é `python3` e `pip3`, não `python` e `pip`. Onde este guia disser `python`, use `python3`. Dentro do ambiente virtual (`source .venv/bin/activate`) `python` e `pip` também funcionam.
+4. **Não precisa conectar o GitHub para baixar**: o repositório é público. Rode no Terminal, na pasta onde quer o projeto: `git clone https://github.com/rafaelmatospradoprado-hue/pedro-guilherme-criativo`. Se o git der problema, no navegador abra o repositório, clique em **Code** e **Download ZIP**, e descompacte. Funciona igual.
+5. Entre na pasta: `cd pedro-guilherme-criativo` e abra o Claude Code ali (`claude`).
+6. Para **enviar** alterações ao GitHub dele (opcional, só depois): crie sua conta, faça o **Fork** do repositório, clone o seu fork e rode `gh auth login` (instale com `brew install gh`) para entrar com o navegador, sem digitar senha no Terminal.
+7. A pasta onde o projeto fica pode ser qualquer uma (por exemplo `~/Projetos`). Os vídeos saem dentro do projeto, em `data/runs`.
+
 ## 1. Instalar
 - Python 3.10 ou mais novo e `ffmpeg` (com `ffprobe`) no PATH. Teste: `ffmpeg -version`.
 - Dentro da pasta do projeto:
