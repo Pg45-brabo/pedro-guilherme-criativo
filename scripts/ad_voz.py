@@ -1,0 +1,69 @@
+"""Gera a locução de um criativo frase por frase (Edge TTS, gratuito) e grava os tempos reais de cada frase.
+
+Uso: python scripts/ad_voz.py examples/ads/<nome>_fala.json data/runs/ad_<nome>/voz
+Vozes pt-BR do Edge: Francisca e Antonio (só português do Brasil). A Thalita é multilíngue e escorrega para sotaque espanhol.
+A voz é um rascunho: trocar por gravação humana ou outra voz refaz só este passo; a edição lê voz.mp3 e fala.json.
+"""
+import asyncio, json, os, subprocess, sys, wave
+from pathlib import Path
+import edge_tts
+import numpy as np
+
+SR = 24000
+PROXY = os.environ.get("HTTPS_PROXY")
+
+
+def decode(path):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], check=True, capture_output=True).stdout
+    return np.frombuffer(raw, dtype=np.float32).copy()
+
+
+def trim(x, thr_db=-42, keep=0.03):
+    idx = np.where(np.abs(x) > 10 ** (thr_db / 20))[0]
+    if not len(idx):
+        return x
+    k = int(keep * SR)
+    return x[max(idx[0] - k, 0): idx[-1] + k]
+
+
+async def tts(text, voice, rate, pitch, out):
+    for k in range(7):
+        try:
+            await edge_tts.Communicate(text, voice, rate=f"{rate:+d}%", pitch=f"{pitch:+d}Hz", proxy=PROXY).save(str(out))
+            if out.stat().st_size > 2000:
+                return
+        except Exception:
+            await asyncio.sleep(1.5 * (k + 1))
+    raise RuntimeError("TTS falhou: " + text)
+
+
+def main(spec_path, out_dir):
+    spec = json.loads(Path(spec_path).read_text(encoding="utf-8"))
+    if "Multilingual" in spec["voice"]:
+        print("AVISO: voz multilíngue pode soar com sotaque estrangeiro; prefira pt-BR-FranciscaNeural ou pt-BR-AntonioNeural")
+    out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
+    parts, t, timeline = [], 0.0, []
+    for p in spec["phrases"]:
+        f = out / f"{p['id']}.mp3"
+        if not f.exists():
+            asyncio.run(tts(p["say"], spec["voice"], p["rate"], p["pitch"], f))
+        x = trim(decode(f)); n = int(0.008 * SR)
+        x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
+        dur = len(x) / SR
+        timeline.append({**p, "start": round(t, 3), "end": round(t + dur, 3)})
+        gap = np.zeros(int(p["gap"] * SR), dtype=np.float32)
+        parts += [x, gap]; t += dur + p["gap"]
+    y = np.concatenate(parts[:-1]); total = len(y) / SR
+    raw = out / "voz_raw.wav"
+    with wave.open(str(raw), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes())
+    fc = ("[0:a]highpass=f=90,equalizer=f=3200:width_type=q:width=1.2:g=2.5,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=90:makeup=2,aecho=0.8:0.9:22:0.10[v];"
+          f"anoisesrc=color=pink:amplitude=0.0025:d={total + 0.5:.2f}:r={SR}[n];[v][n]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=9,aresample=44100[o]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-filter_complex", fc, "-map", "[o]", "-ar", "44100", "-b:a", "160k", str(out / "voz.mp3")], check=True)
+    (out / "fala.json").write_text(json.dumps({"voice": spec["voice"], "seconds": round(total, 3), "phrases": timeline}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("voz", round(total, 1), "s,", len(timeline), "frases")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

@@ -1,0 +1,29 @@
+{
+ "voice": "pt-BR-FranciscaNeural",
+ "phrases": [
+  {
+   "id": "g1",
+   "block": "gancho",
+   "say": "Frase do gancho.",
+   "rate": 14,
+   "pitch": 4,
+   "gap": 0.4
+  },
+  {
+   "id": "c1",
+   "block": "corpo",
+   "say": "Frase do corpo.",
+   "rate": 18,
+   "pitch": 4,
+   "gap": 0.3
+  },
+  {
+   "id": "x1",
+   "block": "cta",
+   "say": "Clica no botão e vê tudo na página.",
+   "rate": 14,
+   "pitch": 4,
+   "gap": 0.3
+  }
+ ]
+}

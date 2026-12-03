@@ -1,0 +1,273 @@
+{
+ "voice": "pt-BR-FranciscaNeural",
+ "phrases": [
+  {
+   "id": "g1",
+   "block": "gancho",
+   "say": "Sua salada não vira sopa por falta de disciplina.",
+   "rate": 14,
+   "pitch": 4,
+   "gap": 0.42
+  },
+  {
+   "id": "g2",
+   "block": "gancho",
+   "say": "Ela vira sopa por causa da ordem das camadas no pote.",
+   "rate": 22,
+   "pitch": 5,
+   "gap": 0.3
+  },
+  {
+   "id": "a1",
+   "block": "aterrissagem",
+   "say": "O erro acontece todo domingo.",
+   "rate": 16,
+   "pitch": 3,
+   "gap": 0.18
+  },
+  {
+   "id": "a2",
+   "block": "aterrissagem",
+   "say": "E quase todo mundo comete.",
+   "rate": 14,
+   "pitch": 2,
+   "gap": 0.45
+  },
+  {
+   "id": "c1",
+   "block": "cena",
+   "say": "Domingo, geladeira cheia de legume e folha.",
+   "rate": 20,
+   "pitch": 4,
+   "gap": 0.2
+  },
+  {
+   "id": "c2",
+   "block": "cena",
+   "say": "Quarta, sete da noite: lavar, cortar, não saber o que juntar.",
+   "rate": 26,
+   "pitch": 5,
+   "gap": 0.2
+  },
+  {
+   "id": "c3",
+   "block": "cena",
+   "say": "Sai uma salada sem graça.",
+   "rate": 18,
+   "pitch": 2,
+   "gap": 0.1
+  },
+  {
+   "id": "c4",
+   "block": "cena",
+   "say": "O delivery já está aberto.",
+   "rate": 14,
+   "pitch": 1,
+   "gap": 0.45
+  },
+  {
+   "id": "k1",
+   "block": "culpa",
+   "say": "Não é falta de vontade.",
+   "rate": 8,
+   "pitch": -1,
+   "gap": 0.22
+  },
+  {
+   "id": "k2",
+   "block": "culpa",
+   "say": "É método.",
+   "rate": 4,
+   "pitch": 0,
+   "gap": 0.5
+  },
+  {
+   "id": "t1",
+   "block": "contraste",
+   "say": "A diferença das mulheres que comem salada a semana toda não é disciplina.",
+   "rate": 24,
+   "pitch": 4,
+   "gap": 0.22
+  },
+  {
+   "id": "t2",
+   "block": "contraste",
+   "say": "É o pote que elas montam no domingo.",
+   "rate": 18,
+   "pitch": 3,
+   "gap": 0.45
+  },
+  {
+   "id": "m1",
+   "block": "mecanismo",
+   "say": "É a salada no pote em camadas.",
+   "rate": 16,
+   "pitch": 4,
+   "gap": 0.4
+  },
+  {
+   "id": "m2",
+   "block": "mecanismo",
+   "say": "Molho no fundo.",
+   "rate": 20,
+   "pitch": 4,
+   "gap": 0.12
+  },
+  {
+   "id": "m3",
+   "block": "mecanismo",
+   "say": "Vegetal firme no meio.",
+   "rate": 20,
+   "pitch": 4,
+   "gap": 0.12
+  },
+  {
+   "id": "m4",
+   "block": "mecanismo",
+   "say": "Folha seca por cima.",
+   "rate": 20,
+   "pitch": 4,
+   "gap": 0.3
+  },
+  {
+   "id": "m5",
+   "block": "mecanismo",
+   "say": "Cada camada protege a outra.",
+   "rate": 24,
+   "pitch": 5,
+   "gap": 0.1
+  },
+  {
+   "id": "m6",
+   "block": "mecanismo",
+   "say": "Sete dias sem murchar.",
+   "rate": 24,
+   "pitch": 5,
+   "gap": 0.1
+  },
+  {
+   "id": "m7",
+   "block": "mecanismo",
+   "say": "Trinta minutos no domingo.",
+   "rate": 22,
+   "pitch": 4,
+   "gap": 0.45
+  },
+  {
+   "id": "n1",
+   "block": "ancora",
+   "say": "Um pedido no iFood passa fácil de 60 reais.",
+   "show": "Um pedido no iFood passa fácil de 60 reais.",
+   "rate": 20,
+   "pitch": 4,
+   "gap": 0.5
+  },
+  {
+   "id": "n2",
+   "block": "ancora",
+   "say": "Cada pote sai por quatro reais e noventa.",
+   "show": "Cada pote sai por R$ 4,90.",
+   "rate": 20,
+   "pitch": 4,
+   "gap": 0.3
+  },
+  {
+   "id": "n3",
+   "block": "ancora",
+   "say": "Troque só três refeições por semana e são mais de 700 reais no mês.",
+   "show": "Troque só três refeições por semana e são mais de 700 reais no mês.",
+   "rate": 20,
+   "pitch": 4,
+   "gap": 0.45
+  },
+  {
+   "id": "o1",
+   "block": "oferta",
+   "say": "Juntei 60 receitas, com molhos, e 3 bônus, numa página só.",
+   "rate": 20,
+   "pitch": 4,
+   "gap": 0.25
+  },
+  {
+   "id": "o2",
+   "block": "oferta",
+   "say": "Por vinte e nove reais e noventa.",
+   "show": "Por R$ 29,90.",
+   "rate": 14,
+   "pitch": 3,
+   "gap": 0.45
+  },
+  {
+   "id": "b1",
+   "block": "bullets",
+   "say": "Você vai ver o molho especial da salada Big Mac.",
+   "rate": 18,
+   "pitch": 4,
+   "gap": 0.2
+  },
+  {
+   "id": "b2",
+   "block": "bullets",
+   "say": "A ordem exata das camadas.",
+   "rate": 18,
+   "pitch": 4,
+   "gap": 0.2
+  },
+  {
+   "id": "b3",
+   "block": "bullets",
+   "say": "E como variar a semana sem perder tempo.",
+   "rate": 18,
+   "pitch": 4,
+   "gap": 0.45
+  },
+  {
+   "id": "x1",
+   "block": "cta",
+   "say": "Clica no link e dá uma olhada na página.",
+   "rate": 14,
+   "pitch": 3,
+   "gap": 0.15
+  },
+  {
+   "id": "x2",
+   "block": "cta",
+   "say": "Tem uma prévia da primeira aula.",
+   "rate": 14,
+   "pitch": 3,
+   "gap": 0.5
+  },
+  {
+   "id": "f1",
+   "block": "fechamento",
+   "say": "A escolha é sua:",
+   "rate": 8,
+   "pitch": 1,
+   "gap": 0.2
+  },
+  {
+   "id": "f2",
+   "block": "fechamento",
+   "say": "seguir pagando delivery ou montar o primeiro pote neste domingo.",
+   "rate": 14,
+   "pitch": 3,
+   "gap": 0.4
+  },
+  {
+   "id": "f3",
+   "block": "fechamento",
+   "say": "Começa 2027 com ele pronto.",
+   "rate": 10,
+   "pitch": 2,
+   "gap": 0.2
+  },
+  {
+   "id": "f4",
+   "block": "fechamento",
+   "say": "Clica no botão e vê tudo na página.",
+   "rate": 10,
+   "pitch": 2,
+   "gap": 0.0
+  }
+ ]
+}

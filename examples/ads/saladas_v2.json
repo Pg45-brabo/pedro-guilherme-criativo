@@ -1,0 +1,779 @@
+{
+  "title": "Saladas no Pote CTV 2: salada no pote em camadas",
+  "input_dir": "data/input/ads/saladas_v1",
+  "fala": "data/runs/ad_saladas_v2/voz/fala.json",
+  "voz": "data/runs/ad_saladas_v2/voz/voz.mp3",
+  "musica": "musica_mixkit_763.mp3",
+  "tail_seconds": 0.9,
+  "end_card_seconds": 2.6,
+  "fonte": "fonts/Poppins-Bold.ttf",
+  "fontes_dir": "fonts",
+  "fontes_nome": "Poppins",
+  "fontes_origem": {
+    "original_clean.mp4": "Criativo original de Rafael (planos de montagem do pote). Resolução 360x640; a legenda queimada dele é apagada quadro a quadro (scripts/ad_limpar_legenda.py).",
+    "mk*": "Mixkit (licença gratuita para uso comercial, sem atribuição)",
+    "px*": "Pexels (licença gratuita para uso comercial, sem atribuição)",
+    "pg_*": "Imagens da própria página de oferta de Rafael (controle.nutriliacastro.com)",
+    "musica_mixkit_763.mp3": "Mixkit Music, trilha lo-fi (licença gratuita)"
+  },
+  "blocos": {
+    "gancho": [
+      {
+        "type": "split",
+        "top": {
+          "f": "original_clean.mp4",
+          "s": 31.2,
+          "e": 32.9,
+          "yfocus": 0.1
+        },
+        "bottom": {
+          "f": "mk39846.mp4",
+          "s": 0.3
+        },
+        "w": 2.4
+      },
+      {
+        "f": "mk39846.mp4",
+        "s": 0.5,
+        "w": 1.4
+      },
+      {
+        "f": "mk40522.mp4",
+        "s": 3.0,
+        "w": 1.4
+      }
+    ],
+    "aterrissagem": [
+      {
+        "f": "mk8830.mp4",
+        "s": 6.0,
+        "w": 2
+      },
+      {
+        "f": "mk21338.mp4",
+        "s": 5.0,
+        "w": 2
+      }
+    ],
+    "cena": [
+      {
+        "f": "mk8829.mp4",
+        "s": 1.0,
+        "w": 1.4
+      },
+      {
+        "f": "mk40522.mp4",
+        "s": 6.0,
+        "w": 1.2
+      },
+      {
+        "f": "mk40524.mp4",
+        "s": 2.0,
+        "w": 1.2
+      },
+      {
+        "f": "mk40514.mp4",
+        "s": 3.0,
+        "w": 1.2
+      },
+      {
+        "f": "mk21529.mp4",
+        "s": 2.0,
+        "w": 1.3
+      },
+      {
+        "f": "mk36425.mp4",
+        "s": 2.0,
+        "w": 1.4
+      },
+      {
+        "f": "mk8875.mp4",
+        "s": 2.0,
+        "w": 1.3
+      },
+      {
+        "f": "mk13090.mp4",
+        "s": 1.0,
+        "w": 1.3
+      }
+    ],
+    "culpa": [
+      {
+        "f": "px7250243.mp4",
+        "s": 3.0,
+        "w": 1.6
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 55.0,
+        "e": 57.9,
+        "w": 1.4
+      }
+    ],
+    "contraste": [
+      {
+        "f": "original_clean.mp4",
+        "s": 6.0,
+        "e": 8.0,
+        "w": 1.5
+      },
+      {
+        "f": "px7930774.mp4",
+        "s": 1.0,
+        "w": 1.5
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 31.0,
+        "e": 32.9,
+        "w": 1.5
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 14.2,
+        "e": 15.9,
+        "w": 1.5
+      }
+    ],
+    "mecanismo": [
+      {
+        "f": "original_clean.mp4",
+        "s": 6.4,
+        "e": 8.0,
+        "w": 1.3
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 41.2,
+        "e": 43.0,
+        "w": 1.2
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 43.2,
+        "e": 44.8,
+        "w": 1.1
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 10.6,
+        "e": 12.4,
+        "w": 1.1
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 16.8,
+        "e": 18.6,
+        "w": 1.2
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 17.6,
+        "e": 19.2,
+        "w": 1.0
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 47.0,
+        "e": 48.8,
+        "w": 1.2
+      },
+      {
+        "f": "mk10337.mp4",
+        "s": 1.0,
+        "w": 1.1
+      },
+      {
+        "f": "px8184430.mp4",
+        "s": 2.0,
+        "w": 1.1
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 55.0,
+        "e": 57.8,
+        "w": 1.3
+      }
+    ],
+    "ancora": [
+      {
+        "f": "mk13091.mp4",
+        "s": 3.0,
+        "w": 1.5
+      },
+      {
+        "f": "mk45171.mp4",
+        "s": 3.0,
+        "w": 1.5
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 47.5,
+        "e": 49.5,
+        "w": 1.8
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 24.0,
+        "e": 26.4,
+        "w": 1.8
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 50.0,
+        "e": 52.4,
+        "w": 1.8
+      }
+    ],
+    "oferta": [
+      {
+        "f": "original_clean.mp4",
+        "s": 28.0,
+        "e": 30.2,
+        "w": 1.5
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 37.2,
+        "e": 39.4,
+        "w": 1.4
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 33.0,
+        "e": 36.0,
+        "w": 1.5
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 58.0,
+        "e": 60.5,
+        "w": 1.6
+      }
+    ],
+    "bullets": [
+      {
+        "f": "original_clean.mp4",
+        "s": 52.2,
+        "e": 54.4,
+        "w": 1.5
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 41.2,
+        "e": 44.8,
+        "w": 1.5
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 58.0,
+        "e": 60.5,
+        "w": 1.4
+      }
+    ],
+    "cta": [
+      {
+        "f": "original_clean.mp4",
+        "s": 55.0,
+        "e": 57.9,
+        "w": 1.5
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 6.4,
+        "e": 8.2,
+        "w": 1.3
+      }
+    ],
+    "fechamento": [
+      {
+        "f": "mk13090.mp4",
+        "s": 3.0,
+        "w": 1.1
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 55.0,
+        "e": 57.9,
+        "w": 1.5
+      },
+      {
+        "f": "mk8829.mp4",
+        "s": 2.0,
+        "w": 1.2
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 31.0,
+        "e": 32.9,
+        "w": 1.4
+      },
+      {
+        "f": "original_clean.mp4",
+        "s": 6.0,
+        "e": 8.0,
+        "w": 1.4
+      }
+    ]
+  },
+  "barra": false,
+  "saida": "criativo_saladas_v2.mp4",
+  "grafismos": [
+    {
+      "id": "hook",
+      "de": "0",
+      "ate": "g2:end+0.3",
+      "pills": [
+        {
+          "linhas": [
+            "PARE DE COMER",
+            "SALADAS SEM GRAÇA"
+          ],
+          "y": 330,
+          "fundo": "branco",
+          "texto": "preto",
+          "tamanho": 76,
+          "pad": 48
+        }
+      ]
+    },
+    {
+      "id": "quarta",
+      "de": "c2:start",
+      "ate": "c2:start+2.3",
+      "pills": [
+        {
+          "linhas": [
+            "QUARTA, 19H"
+          ],
+          "y": 700,
+          "fundo": "ouro",
+          "texto": "preto",
+          "tamanho": 96,
+          "pad": 40
+        }
+      ]
+    },
+    {
+      "id": "nome",
+      "de": "m1:start",
+      "ate": "m1:end",
+      "pills": [
+        {
+          "linhas": [
+            "SALADA NO POTE",
+            "EM CAMADAS"
+          ],
+          "y": 620,
+          "fundo": "verde",
+          "texto": "branco",
+          "tamanho": 84,
+          "pad": 48
+        }
+      ]
+    },
+    {
+      "id": "mec0",
+      "de": "m2:start",
+      "ate": "m5:start",
+      "pills": [
+        {
+          "linhas": [
+            "1  MOLHO NO FUNDO"
+          ],
+          "y": 420,
+          "fundo": "branco",
+          "texto": "preto",
+          "tamanho": 60,
+          "pad": 34,
+          "x": 60,
+          "alinha": "esquerda"
+        }
+      ]
+    },
+    {
+      "id": "mec1",
+      "de": "m3:start",
+      "ate": "m5:start",
+      "pills": [
+        {
+          "linhas": [
+            "1  MOLHO NO FUNDO"
+          ],
+          "y": 420,
+          "fundo": "branco",
+          "texto": "preto",
+          "tamanho": 60,
+          "pad": 34,
+          "x": 60,
+          "alinha": "esquerda"
+        },
+        {
+          "linhas": [
+            "2  VEGETAL FIRME"
+          ],
+          "y": 550,
+          "fundo": "branco",
+          "texto": "preto",
+          "tamanho": 60,
+          "pad": 34,
+          "x": 60,
+          "alinha": "esquerda"
+        }
+      ]
+    },
+    {
+      "id": "mec2",
+      "de": "m4:start",
+      "ate": "m5:start",
+      "pills": [
+        {
+          "linhas": [
+            "1  MOLHO NO FUNDO"
+          ],
+          "y": 420,
+          "fundo": "branco",
+          "texto": "preto",
+          "tamanho": 60,
+          "pad": 34,
+          "x": 60,
+          "alinha": "esquerda"
+        },
+        {
+          "linhas": [
+            "2  VEGETAL FIRME"
+          ],
+          "y": 550,
+          "fundo": "branco",
+          "texto": "preto",
+          "tamanho": 60,
+          "pad": 34,
+          "x": 60,
+          "alinha": "esquerda"
+        },
+        {
+          "linhas": [
+            "3  FOLHA SECA"
+          ],
+          "y": 680,
+          "fundo": "branco",
+          "texto": "preto",
+          "tamanho": 60,
+          "pad": 34,
+          "x": 60,
+          "alinha": "esquerda"
+        }
+      ]
+    },
+    {
+      "id": "dias",
+      "de": "m6:start",
+      "ate": "m7:start",
+      "pills": [
+        {
+          "linhas": [
+            "7 DIAS SEM MURCHAR"
+          ],
+          "y": 700,
+          "fundo": "branco",
+          "texto": "preto",
+          "tamanho": 70,
+          "pad": 40
+        }
+      ]
+    },
+    {
+      "id": "min",
+      "de": "m7:start",
+      "ate": "m7:end+0.3",
+      "pills": [
+        {
+          "linhas": [
+            "30 MINUTOS NO DOMINGO"
+          ],
+          "y": 700,
+          "fundo": "branco",
+          "texto": "preto",
+          "tamanho": 64,
+          "pad": 40
+        }
+      ]
+    },
+    {
+      "id": "deliv",
+      "de": "n1:start",
+      "ate": "n2:start",
+      "pills": [
+        {
+          "linhas": [
+            "DELIVERY",
+            "R$ 60"
+          ],
+          "y": 640,
+          "fundo": "vermelho",
+          "texto": "branco",
+          "tamanho": 110,
+          "pad": 56
+        }
+      ]
+    },
+    {
+      "id": "pote",
+      "de": "n2:start",
+      "ate": "n3:start",
+      "pills": [
+        {
+          "linhas": [
+            "DELIVERY  R$ 60"
+          ],
+          "y": 400,
+          "fundo": "vermelho",
+          "texto": "branco",
+          "tamanho": 70,
+          "pad": 40
+        },
+        {
+          "linhas": [
+            "POTE  R$ 4,90"
+          ],
+          "y": 640,
+          "fundo": "verde",
+          "texto": "branco",
+          "tamanho": 104,
+          "pad": 52
+        }
+      ]
+    },
+    {
+      "id": "economia",
+      "de": "n3:start",
+      "ate": "n3:end+0.5",
+      "pills": [
+        {
+          "linhas": [
+            "TROCANDO 3 REFEIÇÕES",
+            "POR SEMANA"
+          ],
+          "y": 470,
+          "fundo": "branco",
+          "texto": "preto",
+          "tamanho": 62,
+          "pad": 40
+        },
+        {
+          "linhas": [
+            "+R$ 700 NO MÊS"
+          ],
+          "y": 720,
+          "fundo": "verde",
+          "texto": "branco",
+          "tamanho": 104,
+          "pad": 52
+        }
+      ]
+    },
+    {
+      "id": "receitas",
+      "de": "o1:start",
+      "ate": "o1:end+0.2",
+      "pills": [
+        {
+          "linhas": [
+            "60 RECEITAS",
+            "+ 3 BÔNUS"
+          ],
+          "y": 420,
+          "fundo": "branco",
+          "texto": "preto",
+          "tamanho": 86,
+          "pad": 50
+        }
+      ]
+    },
+    {
+      "id": "preco",
+      "de": "o2:start",
+      "ate": "o2:end+0.6",
+      "pills": [
+        {
+          "linhas": [
+            "R$ 29,90"
+          ],
+          "y": 420,
+          "fundo": "verde",
+          "texto": "branco",
+          "tamanho": 150,
+          "pad": 64
+        },
+        {
+          "linhas": [
+            "ENTREGA IMEDIATA"
+          ],
+          "y": 610,
+          "fundo": "branco",
+          "texto": "preto",
+          "tamanho": 56,
+          "pad": 40
+        }
+      ]
+    },
+    {
+      "id": "bul0",
+      "de": "b1:start",
+      "ate": "x1:start",
+      "pills": [
+        {
+          "linhas": [
+            "• MOLHO BIG MAC"
+          ],
+          "y": 880,
+          "fundo": "caixa",
+          "texto": "ouro",
+          "tamanho": 56,
+          "pad": 34,
+          "x": 60,
+          "alinha": "esquerda"
+        }
+      ]
+    },
+    {
+      "id": "bul1",
+      "de": "b2:start",
+      "ate": "x1:start",
+      "pills": [
+        {
+          "linhas": [
+            "• MOLHO BIG MAC"
+          ],
+          "y": 880,
+          "fundo": "caixa",
+          "texto": "ouro",
+          "tamanho": 56,
+          "pad": 34,
+          "x": 60,
+          "alinha": "esquerda"
+        },
+        {
+          "linhas": [
+            "• ORDEM DAS CAMADAS"
+          ],
+          "y": 1000,
+          "fundo": "caixa",
+          "texto": "ouro",
+          "tamanho": 56,
+          "pad": 34,
+          "x": 60,
+          "alinha": "esquerda"
+        }
+      ]
+    },
+    {
+      "id": "bul2",
+      "de": "b3:start",
+      "ate": "x1:start",
+      "pills": [
+        {
+          "linhas": [
+            "• MOLHO BIG MAC"
+          ],
+          "y": 880,
+          "fundo": "caixa",
+          "texto": "ouro",
+          "tamanho": 56,
+          "pad": 34,
+          "x": 60,
+          "alinha": "esquerda"
+        },
+        {
+          "linhas": [
+            "• ORDEM DAS CAMADAS"
+          ],
+          "y": 1000,
+          "fundo": "caixa",
+          "texto": "ouro",
+          "tamanho": 56,
+          "pad": 34,
+          "x": 60,
+          "alinha": "esquerda"
+        },
+        {
+          "linhas": [
+            "• SEMANA SEM PERDER TEMPO"
+          ],
+          "y": 1120,
+          "fundo": "caixa",
+          "texto": "ouro",
+          "tamanho": 56,
+          "pad": 34,
+          "x": 60,
+          "alinha": "esquerda"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "de": "x1:start",
+      "ate": "x2:end+0.3",
+      "pills": [
+        {
+          "linhas": [
+            "PRÉVIA GRÁTIS",
+            "DA AULA 1"
+          ],
+          "y": 420,
+          "fundo": "branco",
+          "texto": "preto",
+          "tamanho": 82,
+          "pad": 48
+        }
+      ],
+      "seta": {
+        "y": 650
+      }
+    },
+    {
+      "id": "escolha",
+      "de": "f2:start",
+      "ate": "f2:end",
+      "pills": [
+        {
+          "linhas": [
+            "DELIVERY R$ 60  ×  POTE R$ 4,90"
+          ],
+          "y": 640,
+          "fundo": "branco",
+          "texto": "preto",
+          "tamanho": 50,
+          "pad": 40
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "de": "f3:start",
+      "ate": "f4:end+0.5",
+      "pills": [
+        {
+          "linhas": [
+            "2027 COM ELE PRONTO"
+          ],
+          "y": 640,
+          "fundo": "ouro",
+          "texto": "preto",
+          "tamanho": 84,
+          "pad": 40
+        }
+      ]
+    }
+  ],
+  "cartao_final": {
+    "titulo": "SALADA NO POTE",
+    "linha": "60 receitas + 3 bônus",
+    "preco": "R$ 29,90",
+    "cta": [
+      "TOQUE EM",
+      "“SAIBA MAIS”"
+    ]
+  },
+  "destaques": []
+}

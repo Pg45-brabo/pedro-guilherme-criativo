@@ -1,0 +1,76 @@
+{
+  "title": "Modelo de criativo",
+  "input_dir": "data/input/ads/modelo",
+  "fala": "data/runs/ad_modelo/voz/fala.json",
+  "voz": "data/runs/ad_modelo/voz/voz.mp3",
+  "musica": "musica.mp3",
+  "tail_seconds": 0.9,
+  "end_card_seconds": 2.6,
+  "barra": false,
+  "saida": "criativo_modelo.mp4",
+  "fonte": "fonts/Poppins-Bold.ttf",
+  "fontes_dir": "fonts",
+  "fontes_nome": "Poppins",
+  "fontes_origem": {
+    "mk*": "Mixkit (licença gratuita para uso comercial)",
+    "musica.mp3": "preencha a origem da trilha"
+  },
+  "destaques": [
+    "palavra",
+    "que",
+    "ficam",
+    "amarelas"
+  ],
+  "cartao_final": {
+    "titulo": "NOME DO PRODUTO",
+    "linha": "o que vem junto",
+    "preco": "R$ 00,00",
+    "cta": [
+      "TOQUE EM",
+      "“SAIBA MAIS”"
+    ]
+  },
+  "grafismos": [
+    {
+      "id": "hook",
+      "de": "0",
+      "ate": "g1:end+0.3",
+      "pills": [
+        {
+          "linhas": [
+            "HEADLINE",
+            "DO TOPO"
+          ],
+          "y": 330,
+          "fundo": "branco",
+          "texto": "preto",
+          "tamanho": 76,
+          "pad": 48
+        }
+      ]
+    }
+  ],
+  "blocos": {
+    "gancho": [
+      {
+        "f": "mk0000.mp4",
+        "s": 0.5,
+        "w": 1
+      }
+    ],
+    "corpo": [
+      {
+        "f": "mk0000.mp4",
+        "s": 2.0,
+        "w": 1
+      }
+    ],
+    "cta": [
+      {
+        "f": "mk0000.mp4",
+        "s": 4.0,
+        "w": 1
+      }
+    ]
+  }
+}

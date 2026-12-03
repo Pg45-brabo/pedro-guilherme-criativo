@@ -1,0 +1,45 @@
+{
+ "voice": "pt-BR-FranciscaNeural",
+ "phrases": [
+  {
+   "id": "l1",
+   "block": "gancho",
+   "say": "Não compre lembrancinha de Natal antes de ver o que acontece quando você abre este papel.",
+   "rate": 1,
+   "pitch": -2,
+   "gap": 0.35
+  },
+  {
+   "id": "l2",
+   "block": "mecanismo",
+   "say": "É o Cartão Dobrável de Fé: por fora, uma frase; por dentro, a mensagem.",
+   "rate": 1,
+   "pitch": -2,
+   "gap": 0.35
+  },
+  {
+   "id": "l3",
+   "block": "oferta",
+   "say": "São 140 cartinhas por R$ 10, pra ceia, pra igreja e pro trabalho.",
+   "rate": 1,
+   "pitch": -2,
+   "gap": 0.35
+  },
+  {
+   "id": "l4",
+   "block": "como",
+   "say": "Você recebe o PDF no WhatsApp, imprime, recorta e entrega.",
+   "rate": 1,
+   "pitch": -2,
+   "gap": 0.35
+  },
+  {
+   "id": "l5",
+   "block": "cta",
+   "say": "Toque em enviar mensagem e só pague depois de receber.",
+   "rate": 1,
+   "pitch": -2,
+   "gap": 0.35
+  }
+ ]
+}
