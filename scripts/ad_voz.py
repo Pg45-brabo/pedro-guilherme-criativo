@@ -2,9 +2,10 @@
 
 Uso: python scripts/ad_voz.py examples/ads/<nome>_fala.json data/runs/ad_<nome>/voz
 Vozes pt-BR do Edge: Francisca e Antonio (só português do Brasil). A Thalita é multilíngue e escorrega para sotaque espanhol.
+Sem internet para o Edge TTS: no Mac a voz do sistema (Luciana) entra sozinha, ou force com VOZ=mac. Também dá para gerar a voz em qualquer outro site e salvar cada frase como <id>.mp3 na pasta de saída: frases com arquivo já existente são aproveitadas.
 A voz é um rascunho: trocar por gravação humana ou outra voz refaz só este passo; a edição lê voz.mp3 e fala.json.
 """
-import asyncio, json, os, subprocess, sys, wave
+import asyncio, json, os, shutil, subprocess, sys, wave
 from pathlib import Path
 import edge_tts
 import numpy as np
@@ -26,7 +27,19 @@ def trim(x, thr_db=-42, keep=0.03):
     return x[max(idx[0] - k, 0): idx[-1] + k]
 
 
+def tts_mac(text, rate, out):
+    """Voz do macOS (comando say, grátis e offline). Fallback quando o Edge TTS não responde ou com VOZ=mac."""
+    voice = os.environ.get("VOZ_MAC", "Luciana")
+    wpm = int(175 * (1 + rate / 100))
+    aiff = out.with_suffix(".aiff")
+    subprocess.run(["say", "-v", voice, "-r", str(wpm), "-o", str(aiff), text], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(aiff), "-ar", "24000", "-b:a", "128k", str(out)], check=True)
+    aiff.unlink(missing_ok=True)
+
+
 async def tts(text, voice, rate, pitch, out):
+    if os.environ.get("VOZ") == "mac" and shutil.which("say"):
+        tts_mac(text, rate, out); return
     for k in range(7):
         try:
             await edge_tts.Communicate(text, voice, rate=f"{rate:+d}%", pitch=f"{pitch:+d}Hz", proxy=PROXY).save(str(out))
@@ -34,7 +47,10 @@ async def tts(text, voice, rate, pitch, out):
                 return
         except Exception:
             await asyncio.sleep(1.5 * (k + 1))
-    raise RuntimeError("TTS falhou: " + text)
+    if shutil.which("say"):
+        print("AVISO: Edge TTS indisponível, usando a voz do macOS (", os.environ.get("VOZ_MAC", "Luciana"), ")")
+        tts_mac(text, rate, out); return
+    raise RuntimeError("TTS falhou: " + text + ". Sem internet para o Edge TTS? Rode no seu computador, ou salve cada frase como <id>.mp3 na pasta da voz.")
 
 
 def main(spec_path, out_dir):
