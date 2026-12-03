@@ -167,7 +167,7 @@ class Scene:
         ig = sorted(cards.glob("igreja_*.png")); kid = sorted(cards.glob("criancas_*.png")); ny = sorted(cards.glob("anonovo_*.png"))
         self.drop = [sprite(ig[i], 560) for i in (0, 5, 9)]
         self.fan = [sprite(p, 470) for p in (ig[1], ig[12], kid[0], ig[20], ig[3], kid[7], ig[28], ig[33], ig[16])]
-        self.big_ig = sprite(ig[0], 760); self.big_kid = sprite(kid[0], 640)
+        self.big_ig = sprite(ig[0], 760); self.big_kid = sprite(kid[0], 500)
         self.page = sprite(cards.parent / "pdf" / "igreja_03.png", 1180, radius=6)
         self.cut = sprite(ig[0], 640)
         self.ny = [sprite(ny[i], 520) for i in (0, 4, 9, 14, 21)]

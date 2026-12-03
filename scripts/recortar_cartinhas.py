@@ -43,8 +43,8 @@ def boxes(img):
             else: merged.append(r)
         return [(c[0], r[0], c[1], r[1]) for r in merged for c in cols]
     d = a < 120
-    c0, c1 = lines(d.sum(0), a.shape[0] * 0.15)
-    r0, r1 = lines(d.sum(1), a.shape[1] * 0.3)
+    c0, c1 = lines(d.sum(0), a.shape[0] * 0.6)
+    r0, r1 = lines(d.sum(1), a.shape[1] * 0.6)
     cs = [(c0[i], c1[i + 1]) for i in range(0, len(c0) - 1, 2)]
     # contornos horizontais: pares topo/base com altura de cartinha
     rs, i = [], 0
