@@ -40,3 +40,11 @@ Siga `docs/PROCESSO.md` (6 passos). Resumo: roteiro curto em frases, clipes, rec
 - Voz não gera: precisa de internet (o Edge TTS é online). Em redes com proxy defina `HTTPS_PROXY`.
 - Legenda sem fonte: confira se a pasta `fonts/` está no projeto.
 - Mixkit falhou para um id: aquele clipe saiu do ar; escolha outro no site e use o id da URL.
+
+## Se a voz não gerar (rede bloqueada)
+O Claude precisa rodar **no seu computador**, não numa máquina da nuvem: a máquina da nuvem bloqueia Edge TTS e ElevenLabs. Use o Claude Code no Terminal (`claude`, dentro da pasta do projeto) ou o app Claude para desktop com a pasta adicionada. Alternativas, nesta ordem:
+1. Rodar localmente no Mac: o Edge TTS funciona e, se falhar, a voz do macOS (Luciana, grátis) entra sozinha. Para forçar: `VOZ=mac bash scripts/ad.sh <nome>`.
+2. Gerar a voz em qualquer site (ElevenLabs, por exemplo) e salvar cada frase como `data/runs/ad_<nome>/voz/<id>.mp3` (os `id` estão no `_fala.json`). O script aproveita os arquivos existentes e só monta.
+
+## Chaves (importante)
+Nunca cole chave de API em chat. Se colou, apague essa chave no site do serviço (ElevenLabs: Settings, API Keys) e crie outra. Chave nova vai só no arquivo `.env` da sua pasta, que nunca vai para o GitHub.
