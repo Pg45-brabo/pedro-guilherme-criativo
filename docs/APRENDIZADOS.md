@@ -53,3 +53,9 @@ Registro do que funcionou e do que deu errado nos dois primeiros criativos (Sala
 - Sem acesso à voz (rede bloqueada), dá para entregar uma versão só com trilha e legenda (`... sem_voz`); a versão com voz usa os mesmos quadros.
 - Conselho do NotebookLM disse que "Sobrou pra você" fere a regra de condição pessoal da Meta: não fere (a regra trata de religião, saúde, corpo). Sempre conferir.
 - Quando a rede bloqueia o Edge TTS, `ad_voz.py` aceita voz offline: `"voice": "rhvoice:Leticia-F123"` (apt `rhvoice rhvoice-brazilian-portuguese`). Soa mais sintética que a Francisca; escreva a fala do jeito que se pronuncia ("cem", "uátsap") e deixe o texto da tela em `show`. Rate 12 deixou 7 frases em 24 s.
+
+## Tradução de criativo pronto para espanhol (dez/2026)
+- `scripts/legendar_es.py`: borra a faixa da legenda antiga com máscara suavizada (y 760 a 1050) e escreve a nova no mesmo estilo. Uma faixa sem borda suave fica com cara de retângulo, e uma faixa estreita deixa a última linha antiga aparecendo embaixo.
+- Mantenha no máximo 2 linhas por grupo de legenda.
+- A dublagem precisa usar o mesmo texto da legenda (lista G), já com os trechos de saúde suavizados.
+- Na nuvem, Edge TTS e os pesos do demucs são bloqueados, então a dublagem roda no Mac.
